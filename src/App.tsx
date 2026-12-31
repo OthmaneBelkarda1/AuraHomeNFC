@@ -5,7 +5,7 @@ import Categories from './components/Categories'
 import Closing from './components/Closing'
 import ShareModal from './components/ShareModal'
 
-/** NFC card in the style of aurahome.ma: the room behind sliding doors, the products, the categories, then retail or wholesale. */
+/** NFC card in the style of aurahome.ma: logo and contact, the products, the categories, then retail or wholesale. */
 export default function App() {
   const [shareOpen, setShareOpen] = useState(false)
   const openShare = useCallback(() => setShareOpen(true), [])

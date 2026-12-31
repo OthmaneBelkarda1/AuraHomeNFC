@@ -3,7 +3,7 @@
 Carte NFC d'**Aura Home, mobilier turc, gros et détail**.
 Site statique d'une page (React, TypeScript, Vite, Tailwind CSS 4, Framer Motion), sans backend, prêt pour Vercel.
 
-Le style reprend celui de leur site aurahome.ma : fond ivoire, photo du salon, titres à empattements, section noire avec les cinq catégories numérotées. À l'ouverture, deux portes de placard coulissent et révèlent le salon ; elles se referment entre deux catégories.
+Le style reprend celui de leur site aurahome.ma : fond ivoire, titres à empattements, section noire avec les cinq catégories numérotées. Deux portes de placard coulissent sur la photo à chaque changement de catégorie.
 
 ```bash
 npm install
@@ -22,7 +22,7 @@ Toutes les données client sont dans `src/config/business.ts`. Les couleurs et p
 
 ## Google Maps
 
-Pas de bouton : la fiche fournie est celle du magasin de Berrechid, fermé définitivement le 31/12/2026 (annonce Instagram du 13/12/2026). Pour un nouveau magasin, ajouter `mapsUrl` dans `business.ts`.
+Le bouton (demandé le 31/12/2026) ouvre la fiche du magasin de Berrechid, dont Instagram annonce la fermeture définitive le 31/12/2026. Pour changer de magasin, remplacer `mapsUrl` dans `business.ts` ; pour retirer le bouton, supprimer la ligne.
 
 ## Photos
 

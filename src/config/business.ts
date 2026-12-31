@@ -14,8 +14,8 @@ export const business: BusinessConfig = {
     whatsapp: '212708005700',
     website: 'https://aurahome.ma',
     websiteDisplay: 'aurahome.ma',
-    // Pas de Maps : la fiche (https://share.google/yQBfgSOGgzpCFRp5K) est celle du magasin de Berrechid, fermé le 31/12/2026.
-    // Nouveau magasin : ajouter mapsUrl: 'https://…' ici, le bouton revient.
+    // Fiche du magasin de Berrechid, annoncé fermé le 31/12/2026. À remplacer par la fiche du nouveau magasin, ou à supprimer.
+    mapsUrl: 'https://share.google/yQBfgSOGgzpCFRp5K',
   },
   // Noms et photos : boutique en ligne aurahome.ma.
   products: [

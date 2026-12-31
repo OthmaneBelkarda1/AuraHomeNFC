@@ -47,6 +47,24 @@ export function GmailIcon({ size = 20, ...props }: IconProps) {
   )
 }
 
+/** Google Maps pin in its colours. */
+const MAPS_PARTS: [string, string][] = [
+  ['M60.2 2.2C55.8.8 51 0 46.1 0 32 0 19.3 6.4 10.8 16.5l21.8 18.3L60.2 2.2z', '#1A73E8'],
+  ['M10.8 16.5C4.1 24.5 0 34.9 0 46.1c0 8.7 1.7 15.7 4.6 22l28-33.3-21.8-18.3z', '#EA4335'],
+  ['M46.2 28.5c9.8 0 17.7 7.9 17.7 17.7 0 4.3-1.6 8.3-4.2 11.4 0 0 13.9-16.6 27.5-32.7-5.6-10.8-15.3-19-27-22.7L32.6 34.8c3.3-3.8 8.1-6.3 13.6-6.3', '#4285F4'],
+  ['M46.2 63.8c-9.8 0-17.7-7.9-17.7-17.7 0-4.3 1.5-8.3 4.1-11.3l-28 33.3c4.8 10.6 12.8 19.2 21 29.9l34.1-40.5c-3.3 3.9-8.1 6.3-13.5 6.3', '#FBBC04'],
+  ['M59.1 109.2c15.4-24.1 33.3-35 33.3-63 0-7.7-1.9-14.9-5.2-21.3L25.6 98c2.6 3.4 5.3 7.3 7.9 11.3 9.4 14.5 6.8 23.1 12.8 23.1s3.4-8.7 12.8-23.2', '#34A853'],
+]
+export function MapsIcon({ size = 26, ...props }: IconProps) {
+  return (
+    <svg width={(size * 92.3) / 132.3} height={size} viewBox="0 0 92.3 132.3" aria-hidden {...props}>
+      {MAPS_PARTS.map(([d, fill]) => (
+        <path key={fill} d={d} fill={fill} />
+      ))}
+    </svg>
+  )
+}
+
 /** Contactless / NFC mark: concentric arcs radiating from a point. */
 const nfcArc = (r: number) => {
   const a = (52 * Math.PI) / 180
@@ -79,8 +97,8 @@ export function SocialIcon({ name, size = 18 }: { name: string; size?: number })
       )
     case 'facebook':
       return (
-        <svg {...common}>
-          <path d="M14.5 8.5h2V5h-2.6A3.4 3.4 0 0 0 10.5 8.4V11H8v3.4h2.5V21h3.4v-6.6h2.4l.5-3.4h-2.9V9.2c0-.4.3-.7.6-.7Z" />
+        <svg {...common} fill="currentColor" stroke="none">
+          <path d="M13.5 21v-8.2h2.75l.41-3.2H13.5V7.56c0-.93.26-1.56 1.59-1.56h1.7V3.14A22.7 22.7 0 0 0 14.31 3c-2.45 0-4.13 1.5-4.13 4.24V9.6H7.4v3.2h2.78V21z" />
         </svg>
       )
     case 'linkedin':
