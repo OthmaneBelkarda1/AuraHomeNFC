@@ -12,8 +12,8 @@
     "render:assets": "node scripts/render-assets.mjs"
   },
   "dependencies": {
-    "@fontsource-variable/bricolage-grotesque": "^5.2.0",
-    "@fontsource/marcellus": "^5.2.0",
+    "@fontsource-variable/hanken-grotesk": "^6.0.2",
+    "@fontsource/libre-caslon-display": "^6.0.1",
     "framer-motion": "^15.0.2",
     "lucide-react": "^1.90.0",
     "qrcode": "^1.5.4",

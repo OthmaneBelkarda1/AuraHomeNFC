@@ -1,8 +1,7 @@
 import business from '../config/business'
-import { LIT, sceneSvg } from './scene'
 
 /**
- * Printable PDF of the business card front: the lit room on the left, name and contact on the right.
+ * Printable PDF of the business card front: the living room photo on the left, name and contact on the right.
  *
  * The card is drawn with Canvas 2D in a 400×252 design space (same geometry as
  * the on-screen card), rendered at ~650 dpi, and wrapped in a minimal,
@@ -23,10 +22,9 @@ const ICONS = {
   facebook: 'M14.5 8.5h2V5h-2.6A3.4 3.4 0 0 0 10.5 8.4V11H8v3.4h2.5V21h3.4v-6.6h2.4l.5-3.4h-2.9V9.2c0-.4.3-.7.6-.7Z',
 }
 
-const FONT_LOGO = 'Marcellus'
-const FONT_TEXT = '"Bricolage Grotesque Variable"'
-const WALL = '#D6D1AE'
-const INK = LIT.lamp
+const FONT_TEXT = '"Hanken Grotesk Variable"'
+const PAPER = '#F4F4E3'
+const INK = '#222222'
 
 type Ctx = CanvasRenderingContext2D
 
@@ -91,32 +89,32 @@ function rows() {
   return out
 }
 
-/** The scene as one image covering the card (its light fades out instead of being cut), large enough for print. */
-async function loadArt(): Promise<HTMLImageElement> {
+async function loadImage(src: string): Promise<HTMLImageElement> {
   const img = new Image()
-  img.src = `data:image/svg+xml;charset=utf-8,${encodeURIComponent(
-    `<svg xmlns="http://www.w3.org/2000/svg" width="${W * SCALE}" height="${H * SCALE}" viewBox="0 0 ${W} ${H}"><g transform="translate(4 48) scale(.555)">${sceneSvg('p')}</g></svg>`,
-  )}`
+  img.src = src
   await img.decode()
   return img
 }
 
 /** Draws the card front into a 400×252 design space; returns link areas. */
-export function drawCardFront(ctx: Ctx, art: CanvasImageSource): CardLink[] {
+export function drawCardFront(ctx: Ctx, photo: HTMLImageElement, logo: HTMLImageElement): CardLink[] {
   const { company } = business
   const links: CardLink[] = []
 
-  ctx.fillStyle = WALL
+  ctx.fillStyle = PAPER
   ctx.fillRect(0, 0, W, H)
   ctx.textBaseline = 'alphabetic'
-  ctx.drawImage(art, 0, 0, W, H)
+  // Photo cropped to the left part of the card.
+  const pw = 176
+  const sw = (photo.naturalHeight * pw) / H
+  ctx.drawImage(photo, (photo.naturalWidth - sw) / 2, 0, sw, photo.naturalHeight, 0, 0, pw, H)
 
-  const x0 = 236
+  const x0 = 204
   const maxX = 384
   ctx.textAlign = 'left'
   ctx.fillStyle = INK
-  fitText(ctx, company.name, x0, 82, maxX - x0, 400, 34, FONT_LOGO)
-  fitText(ctx, company.activity, x0, 103, maxX - x0, 500, 12, FONT_TEXT)
+  ctx.drawImage(logo, x0, 42, 172, (172 * logo.naturalHeight) / logo.naturalWidth)
+  fitText(ctx, company.activity, x0, 112, maxX - x0, 500, 12.5, FONT_TEXT)
 
   rows().forEach((row, i) => {
     const ry = 146 + i * 26
@@ -212,7 +210,6 @@ export function buildPdf(
 /** Renders the card and returns the PDF bytes. */
 export async function renderCardPdf(): Promise<Uint8Array> {
   await Promise.all([
-    document.fonts.load(`400 32px ${FONT_LOGO}`),
     document.fonts.load(`500 12px ${FONT_TEXT}`),
   ])
   const canvas = document.createElement('canvas')
@@ -220,7 +217,7 @@ export async function renderCardPdf(): Promise<Uint8Array> {
   canvas.height = Math.round(H * SCALE)
   const ctx = canvas.getContext('2d')!
   ctx.scale(canvas.width / W, canvas.height / H)
-  const links = drawCardFront(ctx, await loadArt())
+  const links = drawCardFront(ctx, ...(await Promise.all([loadImage('/images/salon.webp'), loadImage('/brand/logo.webp')])))
   const blob = await new Promise<Blob>((resolve, reject) =>
     canvas.toBlob((b) => (b ? resolve(b) : reject(new Error('toBlob failed'))), 'image/jpeg', 0.93),
   )

@@ -18,41 +18,25 @@ export const business: BusinessConfig = {
     // Nouveau magasin : ajouter mapsUrl: 'https://…' ici, le bouton revient.
   },
   // Noms et photos : boutique en ligne aurahome.ma.
-  rooms: [
-    {
-      name: 'Entrée',
-      pieces: [
-        { name: 'Trio meuble chaussure', photo: '/images/trio.webp' },
-        { name: 'Meuble chaussure', photo: '/images/chaussure.webp' },
-        { name: 'Meuble d’entrée Poli', photo: '/images/poli.webp' },
-      ],
-    },
-    {
-      name: 'Chambre',
-      pieces: [
-        { name: 'Chevet convertible en commode', photo: '/images/chevet.webp' },
-        { name: 'Armoire Diva', photo: '/images/diva.webp', contain: true },
-        { name: 'Armoire coulissante', photo: '/images/coulissante.webp' },
-        { name: 'Commode Babel', photo: '/images/babel.webp' },
-      ],
-    },
-    {
-      name: 'Cuisine',
-      pieces: [
-        { name: 'Meuble Luna rotatif', photo: '/images/luna.webp' },
-        { name: 'Meuble Anka', photo: '/images/anka.webp' },
-        { name: 'Meuble Bala', photo: '/images/bala.webp' },
-      ],
-    },
-    {
-      name: 'Salon',
-      pieces: [
-        { name: 'Commode Diego', photo: '/images/diego.webp' },
-        { name: 'Buffet et meuble TV Akel', photo: '/images/akel.webp' },
-      ],
-    },
-    { name: 'Salle à manger', pieces: [{ name: 'Ensemble table Dayton', photo: '/images/dayton.webp' }] },
-    { name: 'Salle de bain', pieces: [{ name: 'Meuble lavabo LED', photo: '/images/lavabo.webp' }] },
+  products: [
+    { name: 'Meuble Luna rotatif', photo: '/images/luna.webp' },
+    { name: 'Meuble chaussure', photo: '/images/chaussure.webp' },
+    { name: 'Buffet TV Akel', photo: '/images/akel.webp' },
+    { name: 'Armoire coulissante', photo: '/images/coulissante.webp' },
+    { name: 'Meuble Anka cuisine', photo: '/images/anka.webp' },
+    { name: 'Commode Babel', photo: '/images/babel.webp' },
+    { name: 'Meuble d’entrée Poli', photo: '/images/poli.webp' },
+    { name: 'Meuble Bala cuisine', photo: '/images/bala.webp' },
+    { name: 'Chevet Galata', photo: '/images/galata.webp' },
+    { name: 'Armoire Diva', photo: '/images/diva.webp', contain: true },
+  ],
+  // Les cinq catégories mises en avant sur le site.
+  categories: [
+    { name: 'Meuble chaussure', photo: '/images/trio.webp' },
+    { name: 'Table de chevet', photo: '/images/chevet.webp' },
+    { name: 'Meuble lavabo LED', photo: '/images/lavabo.webp' },
+    { name: 'Table à manger', photo: '/images/dayton.webp' },
+    { name: 'Commode', photo: '/images/diego.webp' },
   ],
   share: {
     canonicalUrl: '',

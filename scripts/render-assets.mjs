@@ -1,33 +1,19 @@
-/** Brand images drawn from the scene: favicon, link preview, home-screen icon, vCard photo. Usage: npm run render:assets */
-import { chromium } from 'playwright-core'
-import fs from 'node:fs'
+/** Brand images from the logo and the living room photo: favicon, link preview, home-screen icon, vCard photo. Usage: npm run render:assets */
+import sharp from 'sharp'
 import path from 'node:path'
-import business from '../src/config/business.ts'
-import { LIT, lampSvg, sceneSvg } from '../src/lib/scene.ts'
 
-const root = path.resolve(import.meta.dirname, '..')
-const brand = path.join(root, 'public', 'brand')
-const font = (name, file) => `@font-face{font-family:${name};font-weight:200 800;src:url(data:font/woff2;base64,${fs.readFileSync(path.join(root, 'node_modules', file)).toString('base64')})}`
-const fonts = font('Marcellus', '@fontsource/marcellus/files/marcellus-latin-400-normal.woff2') + font('Bricolage', '@fontsource-variable/bricolage-grotesque/files/bricolage-grotesque-latin-wght-normal.woff2')
-const icon = (size, r = 0) => `<svg width="${size}" height="${size}" viewBox="0 0 390 390" style="border-radius:${r}px;background:#D6D1AE"><g transform="translate(0 22)">${sceneSvg('i')}</g></svg>`
-// Small sizes: the lamp alone stays readable.
-const small = (size, r) => `<svg width="${size}" height="${size}" viewBox="196 20 220 220" style="border-radius:${r}px;background:#26271C"><path d="M269 112H343L400 250H212Z" fill="#FFDF8E"/>${lampSvg({ ...LIT, lamp: '#FBF5DC' })}</svg>`
+const at = (p) => path.join(import.meta.dirname, '..', p)
+const logo = at('source-photos/logo.webp')
+const PAPER = '#F4F4E3'
+const paper = (width, height, background = PAPER) => sharp({ create: { width, height, channels: 4, background } })
+const wide = (w) => sharp(logo).resize(w).png().toBuffer()
+// The "A" of the logo, for small sizes.
+const letter = async (h) => sharp(await sharp(logo).extract({ left: 38, top: 0, width: 86, height: 120 }).png().toBuffer()).trim().resize({ height: h }).png().toBuffer()
 
-const browser = await chromium.launch(process.env.CHROME_PATH ? { executablePath: process.env.CHROME_PATH } : { channel: 'chrome' })
-const shot = async (width, height, html, file, options = {}) => {
-  const page = await browser.newPage({ viewport: { width, height } })
-  await page.setContent(`<style>${fonts}body{margin:0}svg{display:block}</style>${html}`)
-  await page.evaluate(() => document.fonts.ready)
-  await page.screenshot({ path: path.join(brand, file), ...options })
-}
-const jpeg = { type: 'jpeg', quality: 90 }
+const room = await sharp(at('source-photos/hero.jpg')).resize({ height: 630 }).extract({ left: 0, top: 0, width: 1200, height: 630 }).toBuffer()
 await Promise.all([
-  shot(1200, 630, `<div style="position:relative;height:630px;overflow:hidden;background:#D6D1AE;color:#26271C">
-    <svg width="680" viewBox="0 0 390 340" style="position:absolute;left:510px;top:30px;overflow:visible">${sceneSvg('o')}</svg>
-    <div style="position:absolute;left:72px;top:120px;font:150px/0.95 Marcellus;letter-spacing:-.02em">Aura<br>Home</div>
-    <div style="position:absolute;left:78px;top:450px;font:500 31px/1.4 Bricolage">${business.company.activity}<br>${business.contact.phoneDisplay}</div></div>`, 'og-image.jpg', jpeg),
-  shot(180, 180, icon(180), 'apple-touch-icon.png'),
-  shot(96, 96, small(96, 20), 'favicon.png', { omitBackground: true }),
-  shot(400, 400, icon(400), 'contact.jpg', jpeg),
+  sharp(room).composite([{ input: await paper(500, 630).composite([{ input: await wide(420) }]).png().toBuffer(), left: 0, top: 0 }]).jpeg({ quality: 88 }).toFile(at('public/brand/og-image.jpg')),
+  paper(400, 400).composite([{ input: await wide(340) }]).flatten({ background: PAPER }).jpeg({ quality: 92 }).toFile(at('public/brand/contact.jpg')),
+  paper(180, 180).composite([{ input: await letter(104) }]).png().toFile(at('public/brand/apple-touch-icon.png')),
+  paper(96, 96).composite([{ input: await letter(64) }]).png().toFile(at('public/brand/favicon.png')),
 ])
-await browser.close()

@@ -45,7 +45,7 @@ export default function SaveContactButton({ label = 'Enregistrer le contact', cl
         await saveContact()
         toast('Fiche contact téléchargée')
       }}
-      className={`btn border-2 border-current ${className}`}
+      className={`btn btn-light ${className}`}
     >
       <UserPlus size={18} strokeWidth={2} />
       {label}

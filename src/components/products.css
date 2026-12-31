@@ -1,0 +1,16 @@
+.products { padding: 60px 0 64px; }
+.products .title { text-align: center; }
+.products ul { display: flex; gap: 14px; overflow-x: auto; scroll-snap-type: x mandatory; padding: 26px 11vw 4px; scrollbar-width: none; }
+.products ul::-webkit-scrollbar { display: none; }
+.products li { flex: 0 0 74vw; max-width: 340px; scroll-snap-align: center; }
+.products a { display: block; text-align: center; }
+.products img { width: 100%; aspect-ratio: 4 / 5; background: #e2dfd9; }
+.products h3 { margin-top: 16px; font: 400 26px/1.15 var(--font-logo); }
+.products span { display: inline-flex; align-items: center; gap: 7px; margin-top: 8px; font-size: 15px; font-weight: 600; text-decoration: underline; text-underline-offset: 4px; text-decoration-thickness: 1px; }
+@media (min-width: 900px) {
+  .products { padding: 88px 0; }
+  .products ul { display: grid; grid-template-columns: repeat(5, 1fr); gap: 40px 22px; max-width: 1240px; margin: 0 auto; padding: 44px 32px 0; }
+  .products li { max-width: none; }
+  .products img { transition: filter 0.4s; }
+  .products a:hover img { filter: brightness(0.92); }
+}

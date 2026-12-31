@@ -1,11 +1,11 @@
 import { useCallback, useState } from 'react'
 import Hero from './components/Hero'
-import Cabinet from './components/Cabinet'
-import Rooms from './components/Rooms'
+import Products from './components/Products'
+import Categories from './components/Categories'
 import Closing from './components/Closing'
 import ShareModal from './components/ShareModal'
 
-/** NFC card as a room: pull the lamp cord, turn the cabinet, slide the doors open. */
+/** NFC card in the style of aurahome.ma: the room behind sliding doors, the products, the categories, then retail or wholesale. */
 export default function App() {
   const [shareOpen, setShareOpen] = useState(false)
   const openShare = useCallback(() => setShareOpen(true), [])
@@ -14,8 +14,8 @@ export default function App() {
     <>
       <Hero onShare={openShare} />
       <main>
-        <Cabinet />
-        <Rooms />
+        <Products />
+        <Categories />
       </main>
       <Closing />
       <ShareModal open={shareOpen} onClose={closeShare} />

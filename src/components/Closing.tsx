@@ -1,25 +1,26 @@
 import business from '../config/business'
 import { telLink, whatsappLink } from '../lib/links'
 
-/** Retail or wholesale: two WhatsApp messages, then the number. */
+/** Retail or wholesale, then the number. */
 export default function Closing() {
   const { contact } = business
-  const link = (text: string) => whatsappLink(contact.whatsapp, text)
-  const card = 'pressable flex flex-1 flex-col justify-between gap-6 rounded-[4px] p-6 min-h-[168px]'
+  const offers = [
+    { title: 'Acheter au détail', text: 'Livraison chez vous, partout au Maroc.', message: 'Bonjour Aura Home, je voudrais commander un meuble. Ma ville : ' },
+    { title: 'Acheter en gros', text: 'Mobilier importé de Turquie, pour les revendeurs.', message: 'Bonjour Aura Home, je suis revendeur et je voudrais vos conditions pour un achat en gros.' },
+  ]
   return (
-    <footer className="mx-auto max-w-[1080px] px-6 pt-10 pb-safe">
-      <h2 className="title">Une pièce ou un camion</h2>
-      <div className="mt-6 flex flex-col gap-3 sm:flex-row">
-        <a className={card} style={{ background: '#CB9D66', color: '#1F1A0E' }} href={link('Bonjour Aura Home, je voudrais commander un meuble pour chez moi. Ma ville : ')} target="_blank" rel="noopener noreferrer">
-          <span className="text-[16px] leading-relaxed">Livré chez vous, partout au Maroc.</span>
-          <span className="font-logo text-[27px] leading-tight">Acheter au détail</span>
-        </a>
-        <a className={card} style={{ background: '#45494C', color: '#F6F2E4' }} href={link('Bonjour Aura Home, je suis revendeur et je voudrais vos conditions pour un achat en gros.')} target="_blank" rel="noopener noreferrer">
-          <span className="text-[16px] leading-relaxed">Mobilier importé de Turquie, pour les revendeurs.</span>
-          <span className="font-logo text-[27px] leading-tight">Acheter en gros</span>
-        </a>
+    <footer className="mx-auto max-w-[900px] px-6 pt-15 pb-safe text-center">
+      <h2 className="title">Pour vous ou votre magasin</h2>
+      <div className="mt-7 grid gap-3 sm:grid-cols-2">
+        {offers.map((o) => (
+          <a key={o.title} href={whatsappLink(contact.whatsapp, o.message)} target="_blank" rel="noopener noreferrer" className="border border-line bg-surface px-6 py-8 transition-colors hover:border-plum">
+            <span className="block font-logo text-[28px] leading-tight">{o.title}</span>
+            <span className="mx-auto mt-2 block max-w-[26ch] text-[16px] text-balance leading-normal text-muted">{o.text}</span>
+          </a>
+        ))}
       </div>
-      <a href={telLink(contact.phone)} className="mt-12 mb-10 block text-center font-logo text-[clamp(30px,10.4vw,84px)] leading-none whitespace-nowrap">
+      <img src="/brand/logo.webp" alt="" width={761} height={202} loading="lazy" className="mx-auto mt-14 w-[210px]" />
+      <a href={telLink(contact.phone)} className="mt-6 mb-10 inline-block text-[26px] font-medium whitespace-nowrap">
         {contact.phoneDisplay}
       </a>
     </footer>

@@ -1,61 +1,46 @@
 @import 'tailwindcss';
-@import '@fontsource/marcellus/latin-400.css';
-@import '@fontsource-variable/bricolage-grotesque/wght.css';
+@import '@fontsource/libre-caslon-display/latin-400.css';
+@import '@fontsource-variable/hanken-grotesk/wght.css';
 
-/* Registered so the whole room fades when the lamp is switched. */
-@property --wall { syntax: '<color>'; inherits: true; initial-value: #d6d1ae; }
-@property --ink { syntax: '<color>'; inherits: true; initial-value: #26271c; }
-@property --soft-ink { syntax: '<color>'; inherits: true; initial-value: #4f4d38; }
-@property --panel { syntax: '<color>'; inherits: true; initial-value: #e6e2c8; }
-@property --hair { syntax: '<color>'; inherits: true; initial-value: #b3ad85; }
-@property --lamp { syntax: '<color>'; inherits: true; initial-value: #26271c; }
-
+/* Colours of aurahome.ma: ivory page, charcoal text and buttons, white cards. */
 :root {
-  --wall: #d6d1ae; --ink: #26271c; --soft-ink: #4f4d38; --panel: #e6e2c8; --hair: #b3ad85; --lamp: #26271c;
-  --frame: #a8741a; --cloth: #f4efe0; --cloth-dark: #d9d0b8;
-  --main: #26271c; --on-main: #fbf5dc;
+  --paper: #f4f4e3;
+  --ink: #222222;
+  --font-logo: 'Libre Caslon Display', Georgia, 'Times New Roman', serif;
+  --ease-soft: cubic-bezier(0.22, 1, 0.36, 1);
   color-scheme: light;
-  transition: --wall 0.5s, --ink 0.5s, --soft-ink 0.5s, --panel 0.5s, --hair 0.5s, --lamp 0.5s;
 }
-:root[data-light='off'] {
-  --wall: #191b15; --ink: #ece5c9; --soft-ink: #b3ad91; --panel: #26281f; --hair: #45473a; --lamp: #3a3c31;
-  --frame: #b98a35; --cloth: #35372d; --cloth-dark: #2a2c23;
-  --main: #ffdf8e; --on-main: #1f1a0e;
-  color-scheme: dark;
+@theme {
+  --color-cream: #f4f4e3;
+  --color-blush: #e9e9d5;
+  --color-berry: #222222;
+  --color-plum: #222222;
+  --color-muted: #5d5c53;
+  --color-line: #d5d4bf;
+  --color-surface: #ffffff;
+  --color-on-primary: #ffffff;
+  --font-logo: 'Libre Caslon Display', Georgia, 'Times New Roman', serif;
+  --font-display: 'Hanken Grotesk Variable', Arial, sans-serif;
+  --font-sans: 'Hanken Grotesk Variable', Arial, sans-serif;
 }
-
-/* Names used by the shared components (share sheet, toast). */
-@theme inline {
-  --color-cream: var(--wall);
-  --color-blush: var(--panel);
-  --color-berry: var(--main);
-  --color-plum: var(--ink);
-  --color-muted: var(--soft-ink);
-  --color-line: var(--hair);
-  --color-surface: var(--panel);
-  --color-on-primary: var(--on-main);
-  --font-logo: 'Marcellus', Georgia, serif;
-  --font-display: 'Bricolage Grotesque Variable', ui-sans-serif, system-ui, sans-serif;
-  --font-sans: 'Bricolage Grotesque Variable', ui-sans-serif, system-ui, sans-serif;
-}
-:root { --font-logo: 'Marcellus', Georgia, serif; --ease-soft: cubic-bezier(0.22, 1, 0.36, 1); }
 
 @layer base {
-  html { -webkit-text-size-adjust: 100%; -webkit-tap-highlight-color: transparent; background: var(--wall); }
-  body { @apply font-sans text-plum antialiased; background: var(--wall); overflow-x: clip; }
+  html { -webkit-text-size-adjust: 100%; -webkit-tap-highlight-color: transparent; }
+  body { @apply bg-cream font-sans text-plum antialiased; overflow-x: clip; }
   button { cursor: pointer; }
-  ::selection { background: #ffdf8e; color: #1f1a0e; }
-  :focus-visible { outline: 3px solid var(--frame); outline-offset: 3px; border-radius: 4px; }
+  ::selection { background: #a8501f; color: #fff; }
+  :focus-visible { outline: 2px solid #a8501f; outline-offset: 3px; }
+  .cats :focus-visible { outline-color: #e0955a; }
 }
 @layer components {
-  .title { font: 400 clamp(36px, 10vw, 60px)/1.04 var(--font-logo); letter-spacing: -0.015em; text-wrap: balance; }
-  .btn { display: flex; align-items: center; justify-content: center; gap: 10px; min-height: 56px; padding: 0 12px; border-radius: 12px; font-size: 17px; font-weight: 600; transition: transform 0.3s var(--ease-soft), background-color 0.4s, color 0.4s; }
+  .title { font: 400 clamp(36px, 10vw, 54px)/1.06 var(--font-logo); text-wrap: balance; }
+  .btn { display: flex; align-items: center; justify-content: center; gap: 10px; min-height: 54px; padding: 0 12px; border: 1px solid #222; border-radius: 60px; font-size: 16px; font-weight: 600; transition: transform 0.3s var(--ease-soft), background-color 0.3s, color 0.3s; }
   .btn > svg { flex: none; }
   .btn:active { transform: scale(0.97); }
-  .btn-main { background: var(--main); color: var(--on-main); }
-  .chip { display: inline-flex; align-items: center; gap: 8px; min-height: 44px; padding: 0 16px; border-radius: 999px; border: 1.5px solid var(--hair); font-size: 15px; font-weight: 500; transition: background-color 0.3s, color 0.3s; }
-  .rooms-tabs .chip[aria-pressed='true'], .chip[aria-pressed='true']:has(.dot) { background: var(--main); color: var(--on-main); border-color: var(--main); }
-  .dot { width: 16px; height: 16px; border-radius: 50%; box-shadow: 0 0 0 1.5px rgb(255 255 255 / 0.5); }
+  .btn-dark { background: #222; color: #fff; }
+  .btn-dark:hover { background: #000; }
+  .btn-light { background: #fff; color: #222; }
+  .btn-light:hover { background: #e9e9d5; }
   .pressable { transition: transform 0.3s var(--ease-soft); }
   .pressable:active { transform: scale(0.97); }
 }
