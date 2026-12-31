@@ -3,7 +3,7 @@
 Carte NFC d'**Aura Home, mobilier turc, gros et détail**.
 Site statique d'une page (React, TypeScript, Vite, Tailwind CSS 4, Framer Motion), sans backend, prêt pour Vercel.
 
-Le style reprend celui de leur site aurahome.ma : fond ivoire, titres à empattements, section noire avec les cinq catégories numérotées. Deux portes de placard coulissent sur la photo à chaque changement de catégorie.
+Le style reprend celui de leur site aurahome.ma : fond ivoire, titres à empattements, section noire avec les cinq catégories numérotées. En haut, une maison vue en coupe se meuble toute seule (`src/components/HouseScene.tsx`, cycle de 14 s, CSS uniquement) : le camion arrive, les meubles se posent, les lumières s'allument. Deux portes de placard coulissent sur la photo à chaque changement de catégorie.
 
 ```bash
 npm install

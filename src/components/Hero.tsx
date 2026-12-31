@@ -3,6 +3,7 @@ import type { ReactNode } from 'react'
 import business from '../config/business'
 import { telLink, whatsappLink } from '../lib/links'
 import { BRAND_COLORS, MapsIcon, SocialIcon, WhatsAppIcon } from './ui/icons'
+import HouseScene from './HouseScene'
 import SaveContactButton from './SaveContactButton'
 import './hero.css'
 
@@ -18,8 +19,12 @@ export default function Hero({ onShare }: { onShare: () => void }) {
   const blank = { target: '_blank', rel: 'noopener noreferrer' }
   return (
     <header className="hero">
+      <HouseScene />
       <div className="hero-contact">
-        <img className="hero-logo" src="/brand/logo.webp" alt="Aura Home, élégance et confort" width={761} height={202} fetchPriority="high" />
+        <div className="logo">
+          <img className="logo-name" src="/brand/logo.webp" alt="Aura Home, élégance et confort" width={761} height={202} fetchPriority="high" />
+          <img className="logo-line" src="/brand/logo.webp" alt="" width={761} height={202} />
+        </div>
         <h1 className="title">{company.activity}</h1>
         <p>{company.slogan}</p>
         <div className="hero-actions">
