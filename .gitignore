@@ -1,0 +1,7 @@
+node_modules
+dist
+*.local
+.vercel
+# Original client photos (npm run photos needs them): not published
+source-photos
+.dist

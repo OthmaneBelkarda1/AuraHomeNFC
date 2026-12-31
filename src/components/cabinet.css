@@ -1,0 +1,44 @@
+.cab { max-width: 1080px; margin: 0 auto; padding: 56px 24px 24px; }
+.cab-stage { position: relative; height: 470px; perspective: 1100px; perspective-origin: 50% 22%; touch-action: pan-y; cursor: grab; user-select: none; -webkit-user-select: none; }
+.cab-stage:active { cursor: grabbing; }
+.cab-shadow { position: absolute; left: 50%; bottom: 14px; width: 290px; height: 62px; transform: translateX(-50%); background: radial-gradient(closest-side, rgb(20 18 8 / 0.5), transparent); }
+.cab-box {
+  --w: 194px; --d: 97px; --h: 373px; --t: 8px;
+  --wood: #54585c; --inside: #3c3f42;
+  position: absolute; left: calc(50% - var(--w) / 2); top: 48px; width: var(--w); height: var(--h);
+  transform-style: preserve-3d; transform: rotateY(var(--ry, -32deg));
+}
+.cab-box[data-oak='true'] { --wood: #cb9d66; --inside: #a87a47; }
+.cab-face { position: absolute; background-color: var(--wood); }
+.cab-left, .cab-right { width: var(--d); height: 100%; left: calc(50% - var(--d) / 2); }
+.cab-right { transform: rotateY(90deg) translateZ(calc(var(--w) / 2)); background-color: color-mix(in srgb, var(--wood), #000 var(--s1, 20%)); }
+.cab-left { transform: rotateY(-90deg) translateZ(calc(var(--w) / 2)); background-color: color-mix(in srgb, var(--wood), #000 var(--s3, 20%)); }
+.cab-top, .cab-bottom { width: 100%; height: var(--d); top: calc(50% - var(--d) / 2); }
+.cab-top { transform: rotateX(90deg) translateZ(calc(var(--h) / 2)); background-color: color-mix(in srgb, var(--wood), #fff 12%); }
+.cab-bottom { transform: rotateX(-90deg) translateZ(calc(var(--h) / 2)); background-color: #1d1e1a; }
+
+.cab-half { --shade: var(--s0, 0%); position: absolute; inset: 0; transform-style: preserve-3d; }
+.cab-level { position: absolute; inset: 0; transform-style: preserve-3d; }
+.cab-lip { left: 0; width: 100%; height: 6px; top: calc((var(--i) + 1) * 20% - 6px); transform: translateZ(calc(var(--d) / 2 - 1px)); background-color: color-mix(in srgb, var(--wood), #000 var(--shade)); }
+.cab-half-back { --shade: var(--s2, 40%); transform: rotateY(180deg); }
+.cab-inner { inset: 0; background-color: color-mix(in srgb, var(--inside), #000 var(--shade)); transform: translateZ(1px); }
+.cab-shelf {
+  left: 0; width: 100%; height: calc(var(--d) / 2); top: calc((var(--i) + 1) * 20% - var(--d) / 4 - 4px);
+  transform: translateZ(calc(var(--d) / 4)) rotateX(90deg); background-color: color-mix(in srgb, var(--wood), #000 calc(var(--shade) * 0.6));
+}
+.cab-row { position: absolute; width: 47%; bottom: calc((4 - var(--i)) * 20% + 4px); transform: translateZ(calc(var(--d) / 4)); display: flex; align-items: flex-end; justify-content: center; gap: 4px; }
+.cab-row i { display: block; border-radius: 4px 4px 3px 3px; box-shadow: inset 0 5px 0 rgb(40 34 20 / 0.55), inset -5px 0 0 rgb(0 0 0 / 0.13); }
+.cab-door {
+  left: 0; top: 0; width: 51%; height: 100%; transform: translateZ(calc(var(--d) / 2)); transition: transform 0.9s var(--ease-soft);
+  background-color: color-mix(in srgb, var(--wood), #000 var(--shade)); border-right: 2px solid rgb(0 0 0 / 0.25);
+}
+.cab-box[data-open='true'] .cab-door { transform: translateZ(calc(var(--d) / 2)) translateX(96%); }
+.cab-door b { position: absolute; right: 8px; top: 44%; width: 5px; height: 42px; border-radius: 2px; background: #d9d6cc; }
+.cab-face { transition-property: transform, background-color; }
+
+@media (min-width: 900px) {
+  .cab { display: grid; grid-template-columns: 1fr 1fr; column-gap: 48px; padding-top: 88px; }
+  .cab-stage { grid-column: 1; grid-row: 1 / 3; }
+  .cab-text { grid-column: 2; align-self: end; }
+  .cab-controls { grid-column: 2; margin-top: 28px; }
+}
